@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Стоматология: запись, цены, вопросы</title>
+<meta name="claude:search" content="Сайт стоматологической клиники для любого города. Можно ввести свой город, посмотреть прайс по категориям, записаться на приём на удобное время и задать вопрос ассистенту. Светлый зелёно-синий дизайн, демо для малого бизнеса.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--ink:#13292e;--mute:#5a6e72;--line:#d5e0dd;--panel:#e3efec;--accent:#1d7a72;--on-accent:#fff;--sun:#f3d46a;--on-sun:#13292e;--bad:#b3261e;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1d;--ink:#e6f0ee;--mute:#93a9ad;--line:#27393d;--panel:#16282c;--accent:#4fc2b6;--on-accent:#06201d;--sun:#e8c85a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1d;--ink:#e6f0ee;--mute:#93a9ad;--line:#27393d;--panel:#16282c;--accent:#4fc2b6;--on-accent:#06201d;--sun:#e8c85a;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding:0 20px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.city{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.city input{width:190px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:44px 0 14px;max-width:14em}
+.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 24px}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+section{padding:48px 0 8px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1}
+.row .p{font-weight:700;white-space:nowrap}
+.row button{border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.panel{background:var(--panel);border-radius:18px;padding:24px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.g{grid-template-columns:1fr}.city input{width:150px}}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.full{grid-column:1/-1}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px}
+.slot[aria-pressed="true"]{background:var(--sun);color:var(--on-sun);border-color:var(--sun);font-weight:700}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:8px 0 0}
+.ok{background:var(--sun);color:var(--on-sun);border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:500}
+.my{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.my button{background:none;border:0;color:var(--bad);cursor:pointer;min-height:40px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.m{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--accent);color:var(--on-accent)}
+.m.a{align-self:flex-start;background:var(--panel)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1}
+footer{padding:48px 0 40px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <div class="logo">Улыбка · стоматология</div>
+  <div class="city"><label for="city" style="margin:0">Город</label>
+    <input id="city" list="cities" autocomplete="off" placeholder="Введите город">
+    <datalist id="cities"><option>Москва</option><option>Санкт-Петербург</option><option>Казань</option><option>Новосибирск</option><option>Екатеринбург</option><option>Краснодар</option><option>Минск</option><option>Алматы</option><option>Ташкент</option><option>Киев</option></datalist>
+  </div>
+</header>
+
+<h1 id="hero">Запишитесь к стоматологу в городе <span id="cityH"></span></h1>
+<p class="lead">Посмотрите цены, выберите удобное время и задайте вопрос до визита. Запись занимает минуту.</p>
+<div class="go"><a class="btn" href="#book">Записаться</a><a class="btn alt" href="#prices">Цены</a><a class="btn alt" href="#ask">Задать вопрос</a></div>
+
+<section id="prices">
+  <h2>Цены</h2>
+  <p class="sub">Выберите услугу, и она подставится в запись.</p>
+  <div class="chips" id="cats" role="group" aria-label="Категории"></div>
+  <div id="list"></div>
+  <p class="note" id="priceNote"></p>
+</section>
+
+<section id="book">
+  <h2>Запись на приём</h2>
+  <p class="sub">Выберите услугу, дату и время.</p>
+  <div class="panel">
+    <div class="g">
+      <div class="full"><label for="svc">Услуга</label><select id="svc"></select></div>
+      <div><label for="date">Дата</label><input type="date" id="date"></div>
+      <div></div>
+      <div class="full"><label>Время</label><div class="slots" id="slots"></div></div>
+      <div><label for="name">Имя</label><input id="name" autocomplete="name"></div>
+      <div><label for="tel">Телефон</label><input id="tel" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="send">Записаться</button>
+    <div id="done"></div>
+  </div>
+  <div id="mine" style="margin-top:20px"></div>
+</section>
+
+<section id="ask">
+  <h2>Задать вопрос</h2>
+  <p class="sub">Выберите частый вопрос или напишите свой. На сложные вопросы ответит администратор.</p>
+  <div class="chips" id="quick"></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="ask"><input id="q" placeholder="Например: больно ли ставить пломбу?" aria-label="Ваш вопрос"><button class="btn" id="qsend">Спросить</button></div>
+</section>
+
+<footer>Демо-страница. Цены ориентировочные, записи сохраняются только в вашем браузере.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SV=[
+["Диагностика","Осмотр и консультация",500],["Диагностика","Панорамный снимок",1200],["Диагностика","Профессиональная гигиена",5500],
+["Лечение","Лечение кариеса с пломбой",6500],["Лечение","Лечение пульпита",9500],["Лечение","Удаление зуба",3500],["Лечение","Удаление зуба мудрости",7500],
+["Протезы и импланты","Циркониевая коронка",22000],["Протезы и импланты","Имплант под ключ",55000],
+["Эстетика","Отбеливание",18000],["Эстетика","Винир на один зуб",30000],
+["Детям","Лечение молочного зуба",4500],["Детям","Детская гигиена",3000]];
+const K={"москва":1.3,"санкт-петербург":1.15,"минск":0.9,"казань":0.95};
+const S={city:"Москва",cat:"Все",time:null,book:[]};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const price=p=>Math.round(p*(K[S.city.trim().toLowerCase()]||1)/100)*100;
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function city(){
+  const c=S.city.trim()||"вашем городе";
+  $("#cityH").textContent=c;document.title="Стоматология в городе "+c;
+  $("#priceNote").textContent="Цены для города «"+c+"» ориентировочные. Точную стоимость назовёт врач после осмотра.";
+  renderList();
+}
+function renderCats(){
+  const box=$("#cats");box.textContent="";
+  ["Все",...new Set(SV.map(s=>s[0]))].forEach(c=>{
+    const b=el("button","chip",c);b.setAttribute("aria-pressed",c===S.cat);
+    b.onclick=()=>{S.cat=c;renderCats();renderList()};box.append(b)});
+}
+function renderList(){
+  const box=$("#list");box.textContent="";
+  SV.filter(s=>S.cat==="Все"||s[0]===S.cat).forEach(s=>{
+    const r=el("div","row");r.append(el("div","n",s[1]),el("div","p",fmt(price(s[2]))));
+    const b=el("button",null,"Выбрать");b.onclick=()=>{$("#svc").value=s[1];location.hash="book";$("#date").focus({preventScroll:true})};
+    r.append(b);box.append(r)});
+  const sel=$("#svc"),cur=sel.value;sel.textContent="";
+  SV.forEach(s=>{const o=el("option",null,s[1]+" — "+fmt(price(s[2])));o.value=s[1];sel.append(o)});
+  if(cur)sel.value=cur;
+}
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);
+function slots(){
+  const d=$("#date").value,box=$("#slots");box.textContent="";S.time=null;
+  if(!d){box.append(el("span","note","Сначала выберите дату"));return}
+  const today=new Date().toISOString().slice(0,10),h0=new Date().getHours();
+  for(let h=9;h<=18;h++){
+    const t=h+":00",b=el("button","slot",t);b.type="button";b.setAttribute("aria-pressed","false");
+    const taken=hash(d+h)%4===0||S.book.some(x=>x.date===d&&x.time===t)||(d===today&&h<=h0);
+    b.disabled=taken;
+    b.onclick=()=>{S.time=t;box.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+    box.append(b)}
+}
+function mine(){
+  const box=$("#mine");box.textContent="";
+  if(!S.book.length)return;
+  box.append(el("h2",null,"Ваши записи"));
+  S.book.forEach((b,i)=>{
+    const r=el("div","my");r.append(el("div",null,b.svc+" · "+b.date.split("-").reverse().join(".")+" в "+b.time+" · "+b.city));
+    const x=el("button",null,"Отменить");x.onclick=()=>{S.book.splice(i,1);sv("bk",S.book);mine();slots()};
+    r.append(x);box.append(r)});
+}
+$("#send").onclick=()=>{
+  const e=$("#err"),n=$("#name").value.trim(),t=$("#tel").value.replace(/\D/g,"");e.textContent="";$("#done").textContent="";
+  if(!$("#date").value)return e.textContent="Выберите дату.";
+  if(!S.time)return e.textContent="Выберите время.";
+  if(n.length<2)return e.textContent="Введите имя.";
+  if(t.length<10)return e.textContent="Введите телефон полностью, не меньше 10 цифр.";
+  S.book.push({svc:$("#svc").value,date:$("#date").value,time:S.time,city:S.city.trim()||"—",name:n});
+  sv("bk",S.book);
+  $("#done").append(el("div","ok","Вы записаны: "+$("#svc").value+", "+$("#date").value.split("-").reverse().join(".")+" в "+S.time+". Администратор позвонит для подтверждения."));
+  mine();slots();
+};
+function add(c,x){const m=el("div","m "+c,x);$("#chat").append(m);m.scrollIntoView({block:"nearest"});return m}
+const FAQ=[
+[/больно|боль|анестез|страшно/,"Лечение проходит под местной анестезией, поэтому боли быть не должно. Если станет неприятно, скажите врачу, и он остановится."],
+[/гигиен|чистк/,"Перед гигиеной можно поесть за пару часов и почистить зубы как обычно. После процедуры пару часов лучше не пить кофе, чай и не есть красящие продукты."],
+[/беремен/,"Лечить зубы при беременности можно, чтобы не допустить воспаления. При записи сообщите врачу срок, и он подберёт безопасные методы."],
+[/имплант/,"Имплантация обычно проходит в два этапа: сначала ставят имплант, через несколько месяцев коронку. Точные сроки назначает врач после снимка."],
+[/цен|стоит|сколько|оплат/,"Цены есть в разделе «Цены» выше. Точную стоимость назовёт врач после осмотра."],
+[/врем|длит|долго/,"Осмотр занимает около 30 минут, лечение одного зуба обычно от часа. Врач назовёт точное время на приёме."]];
+function ask(q){
+  q=q.trim();if(!q)return;$("#q").value="";add("u",q);
+  const f=FAQ.find(x=>x[0].test(q.toLowerCase()));
+  add("a",f?f[1]:"Хороший вопрос. Оставьте запись выше, и администратор ответит по телефону.");
+}
+$("#qsend").onclick=()=>ask($("#q").value);
+$("#q").onkeydown=e=>{if(e.key==="Enter")ask($("#q").value)};
+["Больно ли лечить зуб?","Как подготовиться к гигиене?","Можно ли лечить зубы при беременности?","Сколько длится имплантация?"].forEach(t=>{
+  const b=el("button","chip",t);b.onclick=()=>ask(t);$("#quick").append(b)});
+
+S.city=ld("city","Москва");S.book=ld("bk",[]);
+$("#city").value=S.city;
+$("#city").oninput=e=>{S.city=e.target.value;sv("city",S.city);city()};
+const td=new Date().toISOString().slice(0,10);$("#date").min=td;$("#date").onchange=slots;
+renderCats();city();slots();mine();
+</script>
+</body>
+</html>
